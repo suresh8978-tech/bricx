@@ -1,0 +1,20 @@
+- name: Setup and configure web server
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure nginx is installed
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Copy custom index.html
+      ansible.builtin.copy:
+        content: "<h1>Managed by Ansible</h1>"
+        dest: /var/www/html/index.html
+        mode: '0644'
+
+    - name: Ensure nginx is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
